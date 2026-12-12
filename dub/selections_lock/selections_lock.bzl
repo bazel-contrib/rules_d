@@ -47,7 +47,7 @@ def dub_lock_dependencies(
         },
         outs = [out_file],
         progress_message = "Generating dub selections lock file...",
-        **propagate_common_rule_attributes(kwargs)
+        **propagate_common_rule_attributes(kwargs),
     )
     write_source_file(
         name = update_target_name,
@@ -55,5 +55,5 @@ def dub_lock_dependencies(
         out_file = dub_selections_lock,
         diff_test_failure_message = "The dub selections lock file '{}' is out of date. Please run 'bazel run {{TARGET}}' to update it.",
         file_missing_failure_message = "The dub selections lock file '{}' is missing. Please run 'bazel run {{TARGET}}' to generate it.",
-        **propagate_common_rule_attributes(kwargs)
+        **propagate_common_rule_attributes(kwargs),
     )
