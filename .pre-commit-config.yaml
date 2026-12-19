@@ -31,7 +31,7 @@ repos:
       - id: commitizen
         stages: [commit-msg]
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: v3.10.2
+    rev: v3.10.3
     hooks:
       - id: prettier
   - repo: https://github.com/google/yamlfmt
