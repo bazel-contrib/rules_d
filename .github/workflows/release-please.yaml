@@ -22,7 +22,7 @@ jobs:
       # GITHUB_TOKEN-created tags/PRs do not trigger other workflows.
       - name: Update release PR and release merged PRs
         id: release
-        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Run CI on the release PR
