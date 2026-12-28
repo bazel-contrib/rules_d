@@ -1,0 +1,7 @@
+load("@rules_d//d:defs.bzl", "d_test")
+
+d_test(
+    name = "string_srcs_test",
+    srcs = ["string_srcs.d"],
+    string_srcs = ["greeting.txt"],
+)
