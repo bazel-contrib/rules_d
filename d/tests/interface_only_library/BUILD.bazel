@@ -1,0 +1,35 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_d//d:defs.bzl", "d_library", "d_test")
+
+cc_library(
+    name = "plus_one_c",
+    srcs = ["plus_one.c"],
+)
+
+d_library(
+    name = "plus_one",
+    srcs = ["plus_one.di"],
+    deps = [":plus_one_c"],
+)
+
+# The interface file comes first.
+d_library(
+    name = "plus_two",
+    srcs = [
+        "plus_one.di",
+        "plus_two.d",
+    ],
+    deps = [":plus_one_c"],
+)
+
+d_test(
+    name = "interface_first_library_test",
+    srcs = ["interface_first_library.d"],
+    deps = [":plus_two"],
+)
+
+d_test(
+    name = "interface_only_library_test",
+    srcs = ["interface_only_library.d"],
+    deps = [":plus_one"],
+)

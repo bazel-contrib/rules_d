@@ -118,7 +118,11 @@ def d_compile(
     versions = depset(versions, transitive = [d.versions for d in d_deps])
     args = actions.args()
     args.add_all(COMPILATION_MODE_FLAGS[compilation_mode])
-    args.add_all(srcs)
+
+    # dmd names the object file of a library after the first source, and makes no
+    # library if that is an interface file.
+    args.add_all([src for src in srcs if src.extension != "di"])
+    args.add_all([src for src in srcs if src.extension == "di"])
     args.add_all([i for i in imports.to_list() if i], format_each = "-I=%s")
     args.add_all([si for si in string_imports.to_list() if si], format_each = "-J=%s")
     args.add_all(toolchain.compiler_flags)
