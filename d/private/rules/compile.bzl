@@ -62,7 +62,6 @@ def d_compile(
         label,
         toolchain,
         compilation_mode,
-        env,
         srcs,
         deps,
         dopts,
@@ -81,7 +80,6 @@ def d_compile(
         label: The label of the target being compiled.
         toolchain: The D toolchain provider.
         compilation_mode: The Bazel compilation mode.
-        env: Environment variables for the compile action.
         srcs: D source files to compile.
         deps: Dependency targets providing CcInfo or DInfo.
         dopts: Compiler flags.
@@ -143,13 +141,21 @@ def d_compile(
                      [d.interface_srcs for d in d_deps],
     )
 
+    # Bazel does not map import directories, because they are strings. The ones of
+    # generated sources name the output directory of the configuration.
+    maps_paths = not [
+        directory
+        for directory in imports.to_list() + string_imports.to_list()
+        if directory.startswith("bazel-out/")
+    ]
+
     actions.run(
         inputs = inputs,
         outputs = [output],
         executable = toolchain.d_compiler[DefaultInfo].files_to_run,
         arguments = [args],
-        env = env,
         use_default_shell_env = False,
+        execution_requirements = {"supports-path-mapping": "1"} if maps_paths else {},
         mnemonic = "Dcompile",
         progress_message = "Compiling D %s %s" % (target_type, label.name),
         toolchain = "@rules_d//d:toolchain_type",

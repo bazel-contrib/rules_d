@@ -23,6 +23,7 @@ d_proto_library(
 d_binary(
     name = "addressbook_usage",
     srcs = ["usage.d"],
+    visibility = ["//d/tests:__subpackages__"],
     deps = [":addressbook_d_proto"],
 )
 

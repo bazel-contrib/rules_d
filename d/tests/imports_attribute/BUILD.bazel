@@ -12,6 +12,7 @@ d_binary(
     srcs = [
         "main.d",
     ],
+    visibility = ["//d/tests:__subpackages__"],
     deps = [":no_prefix_import"],
 )
 

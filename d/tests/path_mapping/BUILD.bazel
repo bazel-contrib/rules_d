@@ -1,0 +1,21 @@
+load(":path_mapping_test.bzl", "mapped_test", "unmapped_test")
+
+# .bazelrc turns path mapping on for Linux only.
+mapped_test(
+    name = "library_test",
+    target_compatible_with = ["@platforms//os:linux"],
+    target_under_test = "//d/tests/simple_d_library",
+)
+
+mapped_test(
+    name = "binary_test",
+    target_compatible_with = ["@platforms//os:linux"],
+    target_under_test = "//d/tests/imports_attribute",
+)
+
+# The import directory of the generated sources is in the output tree.
+unmapped_test(
+    name = "generated_imports_test",
+    target_compatible_with = ["@platforms//os:linux"],
+    target_under_test = "//d/tests/proto:addressbook_usage",
+)

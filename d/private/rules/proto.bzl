@@ -111,7 +111,6 @@ def _d_proto_aspect_impl(target, ctx):
         label = ctx.label,
         toolchain = ctx.toolchains["//d:toolchain_type"].d_toolchain_info,
         compilation_mode = ctx.var["COMPILATION_MODE"],
-        env = ctx.var,
         srcs = generated_srcs,
         deps = d_deps,
         dopts = [],
