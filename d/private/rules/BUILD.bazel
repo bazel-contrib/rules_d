@@ -27,9 +27,9 @@ bzl_library(
         "//docs:__subpackages__",
     ],
     deps = [
-        "@rules_cc//cc:action_names_bzl",
-        "@rules_cc//cc:find_cc_toolchain_bzl",
-        "@rules_cc//cc/common",
+        "@rules_cc//cc:action_names",
+        "@rules_cc//cc:find_cc_toolchain",
+        "@rules_cc//cc/common:cc_common",
     ],
 )
 
@@ -45,7 +45,7 @@ bzl_library(
         "//d/private/rules:utils",
         "@bazel_skylib//lib:dicts",
         "@bazel_skylib//lib:paths",
-        "@rules_cc//cc:defs_bzl",
+        "@rules_cc//cc:defs",
     ],
 )
 
@@ -73,7 +73,7 @@ bzl_library(
         "//d/private/rules:compile",
         "@bazel_skylib//lib:paths",
         "@protobuf//bazel/common:proto_info_bzl",
-        "@rules_cc//cc:defs_bzl",
+        "@rules_cc//cc:defs",
     ],
 )
 
@@ -86,7 +86,7 @@ bzl_library(
     ],
     deps = [
         "//d/private/rules:cc_toolchain",
-        "@rules_cc//cc:defs_bzl",
+        "@rules_cc//cc:defs",
     ],
 )
 
@@ -101,7 +101,7 @@ bzl_library(
         "//d/private/rules:compile",
         "//d/private/rules:link",
         "@bazel_lib//lib:expand_make_vars",
-        "@rules_cc//cc:find_cc_toolchain_bzl",
+        "@rules_cc//cc:find_cc_toolchain",
     ],
 )
 

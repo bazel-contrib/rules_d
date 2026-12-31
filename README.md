@@ -15,7 +15,7 @@ binaries, tests, protocol buffers, and projects that depend on DUB packages.
 
 ## Installation
 
-rules_d requires Bzlmod and Bazel 7.2.1 or later. Add `rules_d` to your `MODULE.bazel`:
+rules_d requires Bzlmod and Bazel 7.4.0 or later. Add `rules_d` to your `MODULE.bazel`:
 
 ```starlark
 bazel_dep(name = "rules_d", version = "<version>")
