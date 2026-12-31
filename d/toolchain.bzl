@@ -8,6 +8,7 @@ DToolchainInfo = provider(
         "d_compiler": "The D compiler executable.",
         "druntime": "The D runtime library. (LDC only)",
         "dub_tool": "The dub package manager executable.",
+        "env": "Environment variables for the D compiler.",
         "libphobos": "The Phobos library.",
         "linker_flags": "Default linker flags.",
         "rdmd_tool": "The rdmd compile and execute utility.",
@@ -42,10 +43,18 @@ def _d_toolchain_impl(ctx):
         files = depset(d_compiler_files + dub_tool_files + rdmd_tool_files),
         runfiles = ctx.runfiles(files = d_compiler_files + dub_tool_files + rdmd_tool_files),
     )
+
+    # Without it, LDC compiles for the macOS version of the machine it runs on.
+    env = {}
+    if ctx.target_platform_has_constraint(ctx.attr._macos_constraint[platform_common.ConstraintValueInfo]):
+        xcode_config = ctx.attr._xcode_config[apple_common.XcodeVersionConfig]
+        env["MACOSX_DEPLOYMENT_TARGET"] = str(xcode_config.minimum_os_for_platform_type(apple_common.platform_type.macos))
+
     d_toolchain_info = DToolchainInfo(
         compiler_flags = [_expand_toolchain_variables(ctx, flag) for flag in ctx.attr.compiler_flags],
         d_compiler = ctx.attr.d_compiler,
         dub_tool = ctx.attr.dub_tool,
+        env = env,
         linker_flags = [_expand_toolchain_variables(ctx, flag) for flag in ctx.attr.linker_flags],
         rdmd_tool = ctx.attr.rdmd_tool,
         druntime = ctx.attr.druntime,
@@ -96,7 +105,16 @@ d_toolchain = rule(
             executable = True,
             cfg = "exec",
         ),
+        "_macos_constraint": attr.label(default = "@platforms//os:macos", doc = "macOS platform constraint"),
+        "_xcode_config": attr.label(
+            default = configuration_field(
+                fragment = "apple",
+                name = "xcode_config_label",
+            ),
+            doc = "The Xcode configuration, which knows the minimum macOS version.",
+        ),
     },
+    fragments = ["apple"],
     doc = """Defines a d compiler/runtime toolchain.
 
 For usage see https://docs.bazel.build/versions/main/toolchains.html#defining-toolchains.
