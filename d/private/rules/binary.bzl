@@ -35,7 +35,9 @@ def _d_binary_impl(ctx):
     return [
         DefaultInfo(
             executable = output,
-            runfiles = ctx.runfiles(files = ctx.files.data),
+            runfiles = ctx.runfiles(files = ctx.files.data).merge_all(
+                [d[DefaultInfo].default_runfiles for d in ctx.attr.data],
+            ),
         ),
         RunEnvironmentInfo(environment = env_with_expansions),
     ]

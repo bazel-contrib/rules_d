@@ -1,0 +1,30 @@
+load("@rules_d//d:defs.bzl", "d_binary", "d_test")
+load(":data_runfiles_test.bzl", "data_runfiles_test")
+
+filegroup(
+    name = "tool",
+    srcs = ["main.d"],
+    data = ["tool_data.txt"],
+)
+
+d_binary(
+    name = "binary",
+    srcs = ["main.d"],
+    data = [":tool"],
+)
+
+d_test(
+    name = "test",
+    srcs = ["main.d"],
+    data = [":tool"],
+)
+
+data_runfiles_test(
+    name = "binary_data_runfiles_test",
+    target_under_test = ":binary",
+)
+
+data_runfiles_test(
+    name = "test_data_runfiles_test",
+    target_under_test = ":test",
+)
