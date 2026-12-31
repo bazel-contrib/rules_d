@@ -154,6 +154,7 @@ def d_compile(
         outputs = [output],
         executable = toolchain.d_compiler[DefaultInfo].files_to_run,
         arguments = [args],
+        env = toolchain.env,
         use_default_shell_env = False,
         execution_requirements = {"supports-path-mapping": "1"} if maps_paths else {},
         mnemonic = "Dcompile",

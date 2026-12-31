@@ -1,0 +1,7 @@
+load(":macos_minimum_os_test.bzl", "macos_minimum_os_test")
+
+macos_minimum_os_test(
+    name = "macos_minimum_os_test",
+    target_compatible_with = ["@platforms//os:macos"],
+    target_under_test = "//d/tests/simple_d_library",
+)
