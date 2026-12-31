@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.3](https://github.com/bazel-contrib/rules_d/compare/v0.13.2...v0.13.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* accept files in string_srcs ([#305](https://github.com/bazel-contrib/rules_d/issues/305)) ([94059bb](https://github.com/bazel-contrib/rules_d/commit/94059bbfb847412ce16228816500114de09f4aec))
+
 ## [0.13.2](https://github.com/bazel-contrib/rules_d/compare/v0.13.1...v0.13.2) (2026-12-05)
 
 
