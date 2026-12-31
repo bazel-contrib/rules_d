@@ -25,7 +25,10 @@ common_attrs = {
     "imports": attr.string_list(doc = "List of import paths. Default is the package directory."),
     "linkopts": attr.string_list(doc = "Linker flags passed via -L flags."),
     "string_imports": attr.string_list(doc = "List of string import paths."),
-    "string_srcs": attr.label_list(doc = "List of string import source files."),
+    "string_srcs": attr.label_list(
+        doc = "List of string import source files.",
+        allow_files = True,
+    ),
     "versions": attr.string_list(doc = "List of version identifiers."),
     "_linux_constraint": attr.label(default = "@platforms//os:linux", doc = "Linux platform constraint"),
     "_macos_constraint": attr.label(default = "@platforms//os:macos", doc = "macOS platform constraint"),
