@@ -23,6 +23,9 @@ common:ci --lockfile_mode=update
 
 # project-specific settings
 startup --windows_enable_symlinks
+# Build with path mapping, which //d/tests/path_mapping checks: a transition can't
+# set the flag. Linux only, because path mapping needs a sandbox.
+common:linux --experimental_output_paths=strip
 # BoringSSL currently fails under GCC 16's const-qualified memchr warning.
 common:linux --per_file_copt=external/boringssl~/.+@-Wno-error=discarded-qualifiers
 # Protobuf 30.x requires C++17 for generated tools.

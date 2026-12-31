@@ -12,7 +12,6 @@ def _d_library_impl(ctx):
         label = ctx.label,
         toolchain = ctx.toolchains["//d:toolchain_type"].d_toolchain_info,
         compilation_mode = ctx.var["COMPILATION_MODE"],
-        env = ctx.var,
         srcs = ctx.files.srcs,
         deps = ctx.attr.deps,
         dopts = ctx.attr.dopts,
